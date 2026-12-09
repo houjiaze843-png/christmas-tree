@@ -11,14 +11,14 @@
     <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@600;900&family=Noto+Sans+SC:wght@400;500;700&family=Caveat:wght@500;600&family=Ma+Shan+Zheng&display=swap" rel="stylesheet" />
     <style>
       :root{
-        --gold:#f3b8d2; --gold-dim:#c98bab; --ink:#fdf3f8; --ink-dim:#cdb9c6;
-        --panel:rgba(16,8,14,.78); --panel-line:rgba(243,184,210,.30);
+        --gold:#bfe0ff; --gold-dim:#8fb8d8; --ink:#f2f8ff; --ink-dim:#b9c9d8;
+        --panel:rgba(6,14,24,.78); --panel-line:rgba(160,205,255,.30);
         --green:#1d5c3a; --red:#c0392b;
       }
       *{ box-sizing:border-box; }
       html,body{ height:100%; }
       body{
-        margin:0; overflow:hidden; background:#000; color:var(--ink);
+        margin:0; overflow:hidden; background:#04101e; color:var(--ink);
         font-family:"Noto Sans SC",system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;
         -webkit-user-select:none; user-select:none;
       }
@@ -47,19 +47,19 @@
       #statusLine{ margin:9px 0 11px; font-size:13px; color:var(--ink-dim); display:flex; align-items:center; gap:8px; min-height:20px; }
       #statusDot{ width:9px; height:9px; border-radius:50%; background:#5a6b5e; flex:0 0 auto; box-shadow:0 0 0 3px rgba(255,255,255,.05); }
       #statusDot.on{ background:#57d977; box-shadow:0 0 10px #57d977; }
-      #statusDot.hand{ background:#ff9ec7; box-shadow:0 0 10px #ff9ec7; }
+      #statusDot.hand{ background:#9fd4ff; box-shadow:0 0 10px #9fd4ff; }
       .btnrow{ display:flex; flex-wrap:wrap; gap:8px; }
       button, .filebtn{
         min-height:40px; padding:8px 14px; border-radius:10px; border:1px solid var(--panel-line);
-        background:rgba(243,184,210,.08); color:var(--ink); font:inherit; font-size:14px; font-weight:500;
+        background:rgba(160,205,255,.08); color:var(--ink); font:inherit; font-size:14px; font-weight:500;
         cursor:pointer; display:inline-flex; align-items:center; gap:7px; line-height:1;
         white-space:nowrap; flex:0 0 auto;
         transition:background .15s ease, border-color .15s ease, transform .1s ease;
       }
-      button:hover, .filebtn:hover{ background:rgba(243,184,210,.18); }
+      button:hover, .filebtn:hover{ background:rgba(160,205,255,.18); }
       button:active{ transform:scale(.97); }
-      button.primary{ background:linear-gradient(180deg,#a04e79,#7c3560); border-color:#f3b8d288; color:#fff0f7; }
-      button.primary:hover{ background:linear-gradient(180deg,#b45f8d,#8d4270); }
+      button.primary{ background:linear-gradient(180deg,#2c5f8a,#1d4066); border-color:#bfe0ff88; color:#f0f8ff; }
+      button.primary:hover{ background:linear-gradient(180deg,#38739f,#265073); }
       button.toggled{ background:rgba(87,217,119,.16); border-color:rgba(87,217,119,.5); }
       button svg{ width:16px; height:16px; flex:0 0 auto; }
       button:disabled{ opacity:.55; cursor:wait; }
@@ -88,8 +88,8 @@
       .toolbtn:hover{ background:rgba(255,255,255,.12); }
       .toolbtn:active{ transform:scale(.94); }
       .toolbtn.primary, .toolbtn.toggled{
-        background:radial-gradient(circle at 50% 42%, rgba(199,80,141,.78), rgba(122,33,76,.55) 58%, rgba(122,33,76,.10) 80%, rgba(122,33,76,0) 84%);
-        box-shadow:0 0 22px rgba(255,110,180,.5), inset 0 0 14px rgba(255,160,205,.35);
+        background:radial-gradient(circle at 50% 42%, rgba(90,160,230,.78), rgba(30,80,140,.55) 58%, rgba(30,80,140,.10) 80%, rgba(30,80,140,0) 84%);
+        box-shadow:0 0 22px rgba(110,190,255,.5), inset 0 0 14px rgba(170,220,255,.35);
       }
       .toolbtn .btnlabel{
         position:absolute; width:1px; height:1px; margin:-1px; padding:0;
@@ -113,7 +113,7 @@
       .hintbar{
         position:absolute; left:50%; bottom:94px; transform:translateX(-50%);
         pointer-events:none; font-size:12.5px; color:var(--ink-dim); white-space:nowrap;
-        background:rgba(8,4,7,.55); padding:7px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.07);
+        background:rgba(4,10,18,.55); padding:7px 14px; border-radius:999px; border:1px solid rgba(255,255,255,.07);
       }
       .hintbar b{ color:var(--gold); font-weight:700; }
 
@@ -132,7 +132,7 @@
       }
       #gestureBadge{
         padding:8px 10px; font-size:13px; font-weight:700; color:var(--gold);
-        background:rgba(16,8,14,.92); display:flex; justify-content:space-between; align-items:center; gap:8px;
+        background:rgba(6,14,24,.92); display:flex; justify-content:space-between; align-items:center; gap:8px;
       }
       #gestureBadge small{ font-weight:400; color:var(--ink-dim); font-size:11.5px; text-align:right; }
 
@@ -146,7 +146,7 @@
       #debug.show{ display:block; }
       #toast{
         position:fixed; top:16px; left:50%; transform:translate(-50%,-8px); z-index:30;
-        background:rgba(22,10,18,.94); color:var(--ink); border:1px solid var(--panel-line);
+        background:rgba(8,18,30,.94); color:var(--ink); border:1px solid var(--panel-line);
         padding:10px 18px; border-radius:999px; font-size:14px; opacity:0; pointer-events:none;
         transition:opacity .25s ease, transform .25s ease; max-width:92vw; text-align:center;
       }
@@ -155,19 +155,19 @@
       /* ---------- photo viewer ---------- */
       #photoViewer{
         position:fixed; inset:0; z-index:40; display:none; align-items:center; justify-content:center;
-        background:rgba(5,2,4,.88); padding:20px;
+        background:rgba(3,8,14,.88); padding:20px;
       }
       #photoViewer.show{ display:flex; }
       #photoViewer figure{ margin:0; text-align:center; max-width:min(92vw,860px); }
       #photoViewer img{
         max-width:100%; max-height:76vh; object-fit:contain; background:#111;
-        border:10px solid #fdf3f8; border-bottom-width:34px; border-radius:4px;
+        border:10px solid #f2f8ff; border-bottom-width:34px; border-radius:4px;
         box-shadow:0 24px 70px rgba(0,0,0,.65);
       }
       #photoViewer figcaption{ margin-top:12px; font-size:13px; color:var(--ink-dim); letter-spacing:.08em; }
       .pvbtn{
         position:absolute; min-width:44px; min-height:44px; padding:0; border-radius:50%;
-        justify-content:center; background:rgba(243,184,210,.14); font-size:18px; line-height:1;
+        justify-content:center; background:rgba(160,205,255,.14); font-size:18px; line-height:1;
       }
       #pvClose{ top:16px; right:16px; }
       #pvPrev{ left:14px; top:50%; transform:translateY(-50%); }
@@ -177,7 +177,7 @@
       #greeting{
         position:fixed; left:3.2vw; top:34%; z-index:5; pointer-events:none;
         color:#fff; transform:rotate(-2deg);
-        text-shadow:0 0 14px rgba(255,190,220,.45), 0 2px 10px rgba(0,0,0,.6);
+        text-shadow:0 0 14px rgba(150,205,255,.5), 0 2px 10px rgba(0,0,0,.6);
       }
       #greeting .en{
         display:block; font-family:"Caveat",cursive; font-weight:600;
@@ -192,8 +192,8 @@
       #introVeil{ position:fixed; inset:0; z-index:25; cursor:pointer; }
       #skipHint{
         position:absolute; left:50%; bottom:26px; transform:translateX(-50%);
-        font-size:12.5px; color:rgba(253,243,248,.78); white-space:nowrap;
-        background:rgba(10,5,9,.5); padding:7px 16px; border-radius:999px;
+        font-size:12.5px; color:rgba(240,248,255,.78); white-space:nowrap;
+        background:rgba(5,12,20,.5); padding:7px 16px; border-radius:999px;
         border:1px solid rgba(255,255,255,.12);
         opacity:0; animation:skipIn .8s ease 1.4s forwards;
       }
@@ -350,9 +350,70 @@
       renderer.setSize(window.innerWidth, window.innerHeight);
       container.appendChild(renderer.domElement);
 
+      /* aurora night-sky backdrop, painted on a canvas: deep-blue gradient
+         plus soft green/teal/violet borealis bands */
+      function makeAuroraTexture(){
+        var W = 1024, H = 640, SW = 256, SH = 160;
+        var c = document.createElement("canvas"); c.width = W; c.height = H;
+        var g = c.getContext("2d");
+        var sky = g.createLinearGradient(0, 0, 0, H);
+        sky.addColorStop(0, "#01040c"); sky.addColorStop(0.4, "#04101f");
+        sky.addColorStop(0.7, "#071a2c"); sky.addColorStop(1, "#0a2233");
+        g.fillStyle = sky; g.fillRect(0, 0, W, H);
+        var oc = document.createElement("canvas"); oc.width = SW; oc.height = SH;
+        var o = oc.getContext("2d");
+        o.globalCompositeOperation = "lighter";
+        function band(yBase, seed, hue, alpha, thick){
+          o.beginPath();
+          var x, y;
+          for (x = 0; x <= SW; x += 4){
+            y = yBase + Math.sin(x * 0.016 + seed) * 9 + Math.sin(x * 0.045 + seed * 2.7) * 4;
+            if (x === 0) o.moveTo(x, y); else o.lineTo(x, y);
+          }
+          for (x = SW; x >= 0; x -= 4){
+            y = yBase + Math.sin(x * 0.016 + seed) * 9 + Math.sin(x * 0.045 + seed * 2.7) * 4 + thick;
+            o.lineTo(x, y);
+          }
+          o.closePath();
+          var grad = o.createLinearGradient(0, yBase - 10, 0, yBase + thick + 14);
+          grad.addColorStop(0, "hsla(" + hue + ",90%,60%,0)");
+          grad.addColorStop(0.45, "hsla(" + hue + ",95%,62%," + alpha + ")");
+          grad.addColorStop(1, "hsla(" + ((hue + 35) % 360) + ",90%,55%,0)");
+          o.fillStyle = grad; o.fill();
+          for (var sx = 0; sx < SW; sx += 2){
+            var wob = Math.sin(sx * 12.9898 + seed * 78.233) * 43758.5453;
+            var rnd = wob - Math.floor(wob);
+            if (rnd < 0.35) continue;
+            var by = yBase + Math.sin(sx * 0.016 + seed) * 9 + Math.sin(sx * 0.045 + seed * 2.7) * 4;
+            var len = thick * (0.55 + 0.8 * rnd);
+            var sg = o.createLinearGradient(0, by, 0, by + len);
+            sg.addColorStop(0, "hsla(" + hue + ",95%,70%," + (alpha * 0.30 * rnd) + ")");
+            sg.addColorStop(1, "hsla(" + hue + ",95%,70%,0)");
+            o.fillStyle = sg; o.fillRect(sx, by, 1 + rnd * 1.6, len);
+          }
+        }
+        band(18, 1.3, 150, 0.36, 34);
+        band(34, 4.1, 178, 0.30, 44);
+        band(6, 7.7, 262, 0.20, 26);
+        band(52, 2.9, 158, 0.22, 40);
+        g.imageSmoothingEnabled = true;
+        g.drawImage(oc, 0, 0, W, H * 0.60);
+        var melt = g.createLinearGradient(0, H * 0.30, 0, H * 0.62);
+        melt.addColorStop(0, "rgba(4,16,31,0)");
+        melt.addColorStop(0.55, "rgba(4,16,31,0.38)");
+        melt.addColorStop(1, "rgba(4,16,31,0)");
+        g.fillStyle = melt; g.fillRect(0, H * 0.30, W, H * 0.32);
+        var rg = g.createRadialGradient(512, 640, 60, 512, 640, 560);
+        rg.addColorStop(0, "rgba(110,190,220,0.13)"); rg.addColorStop(1, "rgba(110,190,220,0)");
+        g.fillStyle = rg; g.fillRect(0, 0, W, H);
+        var tex = new THREE.CanvasTexture(c);
+        tex.wrapS = THREE.RepeatWrapping;
+        return tex;
+      }
+      var auroraTex = makeAuroraTexture();
       var scene = new THREE.Scene();
-      scene.background = new THREE.Color(0x000000);
-      scene.fog = new THREE.FogExp2(0x000000, 0.016);
+      scene.background = auroraTex;
+      scene.fog = new THREE.FogExp2(0x081a2c, 0.011);
 
       var camera = new THREE.PerspectiveCamera(55, window.innerWidth/window.innerHeight, 0.1, 200);
       var camDist = 21.5, camDistTarget = 21.5;   /* the opening sequence starts a little farther out, then pushes in */
@@ -423,7 +484,7 @@
       }
 
       /* pink-white stardust, denser toward the tip, like the reference photo */
-      var dustCols = [0xffffff, 0xfff5fa, 0xffd9ec, 0xffb7d9, 0xff9ec7, 0xf6c6e3, 0xe9ccf5, 0xd8d3e8];
+      var dustCols = [0xffffff, 0xf4f8ff, 0xdceeff, 0xbfd9ff, 0xa8c8f0, 0xd9f2e8, 0xc3b8f0, 0xe8f4ff];
       var foliage = buildCloud(12500, 0.11, function(){
         var t = Math.pow(Math.random(), 0.62);            // bias toward base
         var y = t * TREE_H;
@@ -439,7 +500,7 @@
       });
 
       /* brighter sparkle grains sprinkled over the dust */
-      var sparkleCols = [0xffffff, 0xffe3f1, 0xffc2dd, 0xfff0f7];
+      var sparkleCols = [0xffffff, 0xeaf6ff, 0xd6ecff, 0xfff6da];
       var ornaments = buildCloud(1100, 0.2, function(){
         var t = Math.random();
         var y = 0.25 + t * (TREE_H-0.9);
@@ -459,7 +520,7 @@
         var a = t * Math.PI * 13 + (Math.random()-0.5) * 0.22;
         return new THREE.Vector3(Math.cos(a)*r, y, Math.sin(a)*r);
       }, function(col){
-        col.setHSL(0.93, 0.25, 0.9 + Math.random()*0.08);
+        col.setHSL(0.56, 0.38, 0.9 + Math.random()*0.08);
       });
 
       /* extra-bright ribbon layer: during the opening sequence these grains
@@ -473,7 +534,7 @@
         var a = t * Math.PI * 13 + (Math.random()-0.5) * 0.2;
         return new THREE.Vector3(Math.cos(a)*r, y, Math.sin(a)*r);
       }, function(col){
-        col.setHSL(0.93, 0.4, 0.96);
+        col.setHSL(0.54, 0.55, 0.96);
       });
       ribbonTrace.points.material.opacity = 0;
 
@@ -501,10 +562,10 @@
 
       /* trunk (barely visible under the stardust) + pink heart topper + ground glow */
       var trunk = new THREE.Mesh(
-        new THREE.CylinderGeometry(0.32, 0.48, 1.5, 10),
-        new THREE.MeshBasicMaterial({ color:0x2a1a22 })
+        new THREE.CylinderGeometry(0.20, 0.30, 1.15, 10),
+        new THREE.MeshBasicMaterial({ color:0x101c26 })
       );
-      trunk.position.y = 0.4; treeGroup.add(trunk);
+      trunk.position.y = 0.3; treeGroup.add(trunk);
 
       function heartShape(s){
         var shape = new THREE.Shape();
@@ -513,17 +574,29 @@
         shape.bezierCurveTo(0.62*s, 0.78*s, 1.05*s, 0.08*s, 0, -0.72*s);
         return shape;
       }
+      function starShape(s){
+        var shape = new THREE.Shape();
+        var R = 1.02 * s, r = 0.40 * s;
+        for (var k = 0; k < 10; k++){
+          var ang = Math.PI / 2 + k * Math.PI / 5;
+          var rad = (k % 2 === 0) ? R : r;
+          var px = Math.cos(ang) * rad, py = Math.sin(ang) * rad;
+          if (k === 0) shape.moveTo(px, py); else shape.lineTo(px, py);
+        }
+        shape.closePath();
+        return shape;
+      }
       var star = new THREE.Mesh(
-        new THREE.ExtrudeGeometry(heartShape(0.8), { depth:0.16, bevelEnabled:false }),
-        new THREE.MeshBasicMaterial({ color:0xff7fb0 })
+        new THREE.ExtrudeGeometry(starShape(0.55), { depth:0.16, bevelEnabled:false }),
+        new THREE.MeshBasicMaterial({ color:0xf2f9ff })
       );
       star.position.set(0, TREE_H + 0.62, -0.08);
       treeGroup.add(star);
-      var starGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex, color:0xff8fbe, transparent:true, opacity:0.85, depthWrite:false, blending:THREE.AdditiveBlending }));
+      var starGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex, color:0xaedcff, transparent:true, opacity:0.85, depthWrite:false, blending:THREE.AdditiveBlending }));
       starGlow.scale.set(4.2, 4.2, 1); starGlow.position.set(0, TREE_H + 0.68, 0);
       treeGroup.add(starGlow);
 
-      var groundGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex, color:0xd77ba6, transparent:true, opacity:0.30, depthWrite:false }));
+      var groundGlow = new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex, color:0x6fb3e0, transparent:true, opacity:0.26, depthWrite:false }));
       groundGlow.scale.set(15, 5.5, 1); groundGlow.position.set(0, -0.4, 0);
       treeGroup.add(groundGlow);
 
@@ -566,10 +639,11 @@
       scene.add(bokehGroup);
 
       /* ================= opening sequence =================
-         Mirrors the reference video: the gift opens, a light spirals down
-         leaving a trail, bursts into a disc of dust, the dust gathers into
-         the tree, the light traces the ribbon, the heart pops on top and
-         the greeting writes itself in. Tap anywhere to skip. */
+         Mirrors the aurora reference video: under a borealis sky a single
+         bright star rises from the base, spiralling up the ribbon path and
+         drawing the silver tree into existence behind it; it lands on top
+         as the star topper and the greeting writes itself in. The gift-box
+         machinery stays in the file but is no longer used. Tap to skip. */
       function clamp01(v){ return v < 0 ? 0 : (v > 1 ? 1 : v); }
       function ph(t, a, b){ return clamp01((t - a) / (b - a)); }
       function easeOutCubic(x){ return 1 - Math.pow(1 - x, 3); }
@@ -624,13 +698,25 @@
         cl.points.geometry.attributes.position.needsUpdate = true;
       }
 
-      function spiralPos(p, out){
-        var y = (TREE_H + 0.85) - p * (TREE_H + 0.55);
-        var r = Math.max(0.3, (1 - y / TREE_H) * TREE_R + 0.38);
-        var a = p * Math.PI * 6 + 0.6;
-        out.set(Math.cos(a) * r, y, Math.sin(a) * r);
-        return out;
+      /* draw-in used by the new opening: grains wait clustered in the
+         rising star, then fly out to their tree slot as the star's height
+         passes theirs, so the tree materialises bottom-up behind it */
+      function updateCloudDraw(cl, headT){
+        var pos = cl.points.geometry.attributes.position.array;
+        ribbonPoint(clamp01(headT), _head);
+        for (var i = 0; i < cl.count; i++){
+          var h = cl.treePos[i * 3 + 1] / TREE_H + (cl.jit[i] - 0.5) * 0.05;
+          var e = easeOutCubic(clamp01((headT - h) / 0.13));
+          var jx = (cl.jit[i] - 0.5) * 0.3, jy = Math.sin(i * 12.9898) * 0.15, jz = Math.cos(i * 7.233) * 0.15;
+          pos[i * 3]     = _head.x + jx * (1 - e) + (cl.treePos[i * 3]     - _head.x) * e;
+          pos[i * 3 + 1] = _head.y + jy * (1 - e) + (cl.treePos[i * 3 + 1] - _head.y) * e;
+          pos[i * 3 + 2] = _head.z + jz * (1 - e) + (cl.treePos[i * 3 + 2] - _head.z) * e;
+          cl.cur[i * 3] = pos[i * 3]; cl.cur[i * 3 + 1] = pos[i * 3 + 1]; cl.cur[i * 3 + 2] = pos[i * 3 + 2];
+        }
+        cl.points.geometry.attributes.position.needsUpdate = true;
       }
+
+      function spiralPos(p, out){ return ribbonPoint(p, out); }
 
       /* gift box the light flies out of */
       var giftMats = [];
@@ -661,9 +747,9 @@
 
       /* the travelling light: bright core + halo + horizontal flare */
       var orb = new THREE.Group();
-      var orbFlare = new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex, color:0xffa8d2, transparent:true, opacity:0.55, depthWrite:false, blending:THREE.AdditiveBlending }));
+      var orbFlare = new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex, color:0xcfeaff, transparent:true, opacity:0.55, depthWrite:false, blending:THREE.AdditiveBlending }));
       orbFlare.scale.set(6.5, 0.55, 1);
-      var orbHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex, color:0xff7fb0, transparent:true, opacity:0.9, depthWrite:false, blending:THREE.AdditiveBlending }));
+      var orbHalo = new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex, color:0x9fd4ff, transparent:true, opacity:0.9, depthWrite:false, blending:THREE.AdditiveBlending }));
       orbHalo.scale.set(2.9, 2.9, 1);
       var orbCore = new THREE.Sprite(new THREE.SpriteMaterial({ map:dotTex, color:0xffffff, transparent:true, depthWrite:false, blending:THREE.AdditiveBlending }));
       orbCore.scale.set(0.6, 0.6, 1);
@@ -682,15 +768,15 @@
       var trailGeo = new THREE.BufferGeometry();
       trailGeo.setAttribute("position", new THREE.BufferAttribute(trailPos, 3));
       trailGeo.setDrawRange(0, 0);
-      var trail = new THREE.Line(trailGeo, new THREE.LineBasicMaterial({ color:0xffd7ea, transparent:true, opacity:0.9, blending:THREE.AdditiveBlending, depthWrite:false }));
+      var trail = new THREE.Line(trailGeo, new THREE.LineBasicMaterial({ color:0xbfe2ff, transparent:true, opacity:0.9, blending:THREE.AdditiveBlending, depthWrite:false }));
       trail.visible = false;
       treeGroup.add(trail);
 
-      var flash = new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex, color:0xffc2dd, transparent:true, opacity:0, depthWrite:false, blending:THREE.AdditiveBlending }));
+      var flash = new THREE.Sprite(new THREE.SpriteMaterial({ map:glowTex, color:0xcfeaff, transparent:true, opacity:0, depthWrite:false, blending:THREE.AdditiveBlending }));
       flash.visible = false;
       treeGroup.add(flash);
 
-      var INTRO_END = 14.7;
+      var INTRO_END = 12.8;
       var intro = { active:true, t0: performance.now() };
       var introHeartP = 0, introGatherP = 0;
       var cardInT0 = 0;
@@ -699,89 +785,59 @@
       greetingEl.style.opacity = "0";
 
       function tickIntro(it){
-        /* dust: burst into the disc, swirl, then gather bottom-up */
-        var sP = ph(it, 6.08, 7.0);
-        var gP = ph(it, 7.95, 10.42);
-        introGatherP = gP;
-        var headT = easeInOut(ph(it, 10.6, 11.95));
-        for (var ci=0; ci<clouds.length; ci++){
-          if (clouds[ci] === ribbonTrace && it >= 10.55) updateRibbonTrace(clouds[ci], headT);
-          else updateCloudIntro(clouds[ci], sP, gP, it * 0.45);
+        /* a single bright star rises along the ribbon path, drawing the
+           silver tree into existence behind it */
+        var drawT = easeInOut(ph(it, 1.1, 8.6));
+        introGatherP = drawT;
+        for (var ci = 0; ci < clouds.length; ci++){
+          if (clouds[ci] === ribbonTrace) updateRibbonTrace(clouds[ci], drawT);
+          else updateCloudDraw(clouds[ci], drawT);
         }
-        var visDust = easeOutCubic(ph(it, 6.02, 6.7));
+        var visDust = easeOutCubic(ph(it, 0.85, 1.5));
         foliage.points.material.opacity = 0.95 * visDust;
         ornaments.points.material.opacity *= visDust;
         stringCloud.points.material.opacity *= visDust;
         skirt.points.material.opacity *= visDust;
-        ribbonTrace.points.material.opacity = 0.95 * ph(it, 10.55, 10.85);
+        ribbonTrace.points.material.opacity = 0.95 * ph(it, 1.0, 1.6);
 
-        /* heart topper */
-        introHeartP = ph(it, 12.05, 12.75);
-        starGlow.material.opacity *= (0.2 + 0.8 * introHeartP);
-        var hp2 = pulseAt(it, 12.05, 0.85);
-        starGlow.scale.set(4.2 * (1 + hp2 * 0.55), 4.2 * (1 + hp2 * 0.55), 1);
-
-        /* gift: pops in, lid flies off, then fades as the light leaves */
-        gift.visible = it > 2.45 && it < 4.4;
-        if (gift.visible){
-          var gIn = easeOutBack(ph(it, 2.5, 2.95));
-          var gOut = ph(it, 3.95, 4.35);
-          gift.scale.setScalar(Math.max(0.001, gIn));
-          for (var gm=0; gm<giftMats.length; gm++) giftMats[gm].opacity = 1 - gOut;
-          var lo = easeOutCubic(ph(it, 3.45, 3.78));
-          lid.position.y = 0.72 + lo * 0.95;
-          lid.rotation.z = lo * 0.85;
-          lid.rotation.x = -lo * 0.5;
-          giftGlow.material.opacity = 0.5 * gIn * (1 - gOut) + pulseAt(it, 3.45, 0.6) * 0.35;
-        }
-
-        /* travelling light: out of the gift, up, then spiralling down;
-           later it comes back to trace the ribbon from the base up */
-        if (it > 3.55 && it < 6.12){
+        /* the rising star itself */
+        if (it > 0.7 && it < 9.3){
           orb.visible = true;
-          if (it < 4.05){
-            var rp = easeInOut(ph(it, 3.55, 4.05));
-            spiralPos(0, _sv);
-            orb.position.set(_sv.x * rp, 4.95 * (1 - rp) + _sv.y * rp, _sv.z * rp);
-          } else {
-            spiralPos(ph(it, 4.05, 5.95), _sv);
-            orb.position.copy(_sv);
-          }
-          orb.scale.setScalar(Math.max(0.001, 1 - ph(it, 5.9, 6.12)));
-        } else if (it >= 10.58 && it < 12.02){
-          orb.visible = true;
-          orb.scale.setScalar(0.8);
-          ribbonPoint(headT, _sv);
+          ribbonPoint(clamp01(drawT), _sv);
           orb.position.copy(_sv);
+          var os = it < 8.6 ? (0.75 + 0.45 * ph(it, 0.7, 1.6)) : Math.max(0.001, 1 - ph(it, 8.6, 9.3));
+          orb.scale.setScalar(os);
         } else {
           orb.visible = false;
         }
 
-        /* spiral trail */
-        var sp2 = ph(it, 4.05, 5.95);
-        trail.visible = sp2 > 0 && it < 6.7;
+        /* spiral trail left behind the star */
+        trail.visible = drawT > 0 && it < 10.6;
         if (trail.visible){
-          trailGeo.setDrawRange(0, Math.floor(sp2 * TRAIL_N));
-          trail.material.opacity = 0.9 * (1 - ph(it, 6.05, 6.65));
+          trailGeo.setDrawRange(0, Math.floor(drawT * TRAIL_N));
+          trail.material.opacity = 0.85 * (1 - ph(it, 9.4, 10.6));
         }
 
-        /* flashes: gift opening, then the dust burst */
-        var f1 = pulseAt(it, 3.48, 0.55), f2 = pulseAt(it, 6.02, 0.75);
-        var f = Math.max(f1, f2);
+        /* the star lands on top and becomes the topper */
+        introHeartP = ph(it, 8.55, 9.25);
+        starGlow.material.opacity *= (0.15 + 0.85 * introHeartP);
+        var hp2 = pulseAt(it, 8.6, 0.9);
+        starGlow.scale.set(4.2 * (1 + hp2 * 0.6), 4.2 * (1 + hp2 * 0.6), 1);
+        var f = pulseAt(it, 8.55, 0.8);
         flash.visible = f > 0.01;
         if (flash.visible){
-          var atBurst = f2 >= f1;
-          flash.position.set(0, atBurst ? 0.55 : 5.15, 0);
-          var fs = (atBurst ? 10.5 : 7) * (0.35 + 0.65 * (atBurst ? ph(it, 6.02, 6.77) : ph(it, 3.48, 4.03)));
+          ribbonPoint(1, _sv);
+          flash.position.set(_sv.x, _sv.y + 0.55, _sv.z);
+          var fs = 8.5 * (0.35 + 0.65 * ph(it, 8.55, 9.35));
           flash.scale.set(fs, fs, 1);
-          flash.material.opacity = f * 0.85;
+          flash.material.opacity = f * 0.8;
         }
 
-        /* camera slowly pushes in while the tree gathers */
-        camDistTarget = 21.5 - 4.5 * easeInOut(ph(it, 7.9, 10.6));
+        /* camera pushes in as the tree completes */
+        camDistTarget = 21.5 - 4.5 * easeInOut(ph(it, 8.2, 11.2));
 
         /* greeting writes itself in, English first, then the signature */
-        var wP = ph(it, 12.95, 14.05);
+        var wP = ph(it, 10.1, 11.9);
         if (wP > 0){
           greetingEl.style.opacity = "1";
           var enP = easeOutCubic(ph(wP, 0, 0.62));
@@ -1228,10 +1284,11 @@
         starGlow.material.opacity = 0.65 + Math.sin(t*2.6) * 0.25;
         star.rotation.y = Math.sin(t * 0.7) * 0.45;
         starGlow.position.y = TREE_H + 0.68 + Math.sin(t*1.4) * 0.05;
+        auroraTex.offset.x = Math.sin(t * 0.016) * 0.02;
 
         /* opening sequence overlay (runs after the twinkle so it can
            fade the clouds in and out on top of it) */
-        if (intro.active) tickIntro((now - intro.t0) / 1000);
+        if (intro.active){ if (document.getElementById("introGate")) intro.t0 = now; else tickIntro((now - intro.t0) / 1000); }
 
         /* photo cards follow the same morph + gentle float, facing outward */
         var cardIn = cardInT0 ? easeOutCubic(clamp01((now - cardInT0) / 900)) : 1;
