@@ -208,9 +208,9 @@
         #debug{ bottom:180px; }
         #greeting{ top:auto; bottom:19%; left:16px; }
       }
-    </style>
+    #introGate{position:fixed;inset:0;z-index:9999;background:#f3d2d9;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:24px;box-sizing:border-box;transition:opacity .6s ease}#introGate.hide{opacity:0;pointer-events:none}#introGate img{width:min(72vw,340px);border-radius:12px}#introQ{margin:22px 0 26px;font-size:clamp(22px,6vw,30px);color:#6b4350;font-weight:700;text-align:center;line-height:1.5;min-height:1.5em}.introBtns{display:flex;gap:18px;align-items:center}#btnYes{background:#d4738a;color:#fff;border:none;border-radius:10px;padding:14px 42px;font-size:20px;font-weight:700;cursor:pointer;transition:transform .25s ease;box-shadow:0 4px 14px rgba(212,115,138,.4)}#btnNo{background:#5b7fa6;color:#fff;border:none;border-radius:10px;padding:14px 42px;font-size:20px;font-weight:700;cursor:pointer;transition:transform .25s ease,opacity .25s ease;box-shadow:0 4px 14px rgba(91,127,166,.35)}</style>
   </head>
-  <body>
+  <body><div id="introGate"><img src="intro-cat.jpg" alt=""><div id="introQ">可以成为我的恋人吗？</div><div class="introBtns"><button id="btnYes">可以</button><button id="btnNo">不要</button></div></div>
     <div id="scene"></div>
 
     <div id="greeting" aria-hidden="true"><span class="en">Merry Christmas</span><span class="cn">风知晚</span></div>
@@ -1302,5 +1302,5 @@
       animate();
     })();
     </script>
-  </body>
+  <script>(function(){var gate=document.getElementById('introGate');var q=document.getElementById('introQ');var yes=document.getElementById('btnYes');var no=document.getElementById('btnNo');var lines=['可以成为我的恋人吗？','真的不要吗？','再想想嘛～','我会难过的…','最后问一次哦？','不要已经躲起来啦，只能点可以咯'];var n=0;yes.addEventListener('click',function(){gate.classList.add('hide');setTimeout(function(){gate.remove();},700);});no.addEventListener('click',function(){n++;if(n<lines.length){q.textContent=lines[n];}var s=Math.max(0.35,1-n*0.15);no.style.transform='scale('+s+')';yes.style.transform='scale('+(1+Math.min(n,5)*0.08)+')';if(n>=5){no.style.opacity='0';no.style.pointerEvents='none';}});})();</script></body>
 </html>
