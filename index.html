@@ -513,7 +513,7 @@
 
       /* the bright white ribbon spiralling up the tree */
       var stringCount = 1500;
-      var stringCloud = buildCloud(stringCount, 0.15, function(i){
+      var stringCloud = buildCloud(stringCount, 0.175, function(i){
         var t = (i + Math.random()*0.7) / stringCount;
         var y = 0.25 + t * (TREE_H - 0.35) + (Math.random()-0.5) * 0.16;
         var r = (1 - y/TREE_H) * TREE_R + 0.22 + (Math.random()-0.5) * 0.12;
@@ -1278,7 +1278,7 @@
         /* twinkle */
         foliage.points.material.size = 0.105 + Math.sin(t*2.1) * 0.012;
         ornaments.points.material.opacity = 0.82 + Math.sin(t*3.2) * 0.18;
-        stringCloud.points.material.opacity = 0.78 + Math.sin(t*2.4 + 1) * 0.22;
+        stringCloud.points.material.opacity = 0.88 + Math.sin(t*2.4 + 1) * 0.12;
         ribbonTrace.points.material.opacity = 0.88 + Math.sin(t*2.4 + 1.6) * 0.1;
         skirt.points.material.opacity = 0.7 + Math.sin(t*1.7 + 2) * 0.2;
         starGlow.material.opacity = 0.65 + Math.sin(t*2.6) * 0.25;
